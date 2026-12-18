@@ -1,0 +1,17 @@
+name: Bash Hardening Audit CI
+
+on: [push]
+
+jobs:
+  lint-and-audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run ShellCheck Static Analysis
+        run: shellcheck audit.sh
+
+      - name: Execute Hardening Audit on Ubuntu Runner
+        run: ./audit.sh
